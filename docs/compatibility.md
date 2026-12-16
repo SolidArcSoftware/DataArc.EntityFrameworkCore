@@ -95,8 +95,8 @@ Keep related DataArc packages on the same release version.
 Example:
 
 ```xml
-<PackageReference Include="DataArc.EntityFrameworkCore" Version="2.0.0" />
-<PackageReference Include="DataArc.EntityFrameworkCore.SqlServer" Version="2.0.0" />
+<PackageReference Include="DataArc.EntityFrameworkCore" Version="2.0.1" />
+<PackageReference Include="DataArc.EntityFrameworkCore.SqlServer" Version="2.0.1" />
 ```
 
 `DataArc.EntityFrameworkCore.SqlServer` already carries `DataArc.EntityFrameworkCore` as a dependency. An explicit free-package reference is still valid when the consuming project directly uses that package's API.

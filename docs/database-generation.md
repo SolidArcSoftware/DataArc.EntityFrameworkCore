@@ -24,7 +24,7 @@ The DDL Builder composes participating EF Core models into a database definition
 ## Install the SQL Server package
 
 ```xml
-<PackageReference Include="DataArc.EntityFrameworkCore.SqlServer" Version="2.0.0" />
+<PackageReference Include="DataArc.EntityFrameworkCore.SqlServer" Version="2.0.1" />
 ```
 
 The SQL Server package carries the free `DataArc.EntityFrameworkCore` package as a dependency.

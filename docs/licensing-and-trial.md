@@ -11,7 +11,7 @@ The applicable license agreement and current official terms remain authoritative
 `DataArc.EntityFrameworkCore` can be used without a DataArc runtime license.
 
 ```xml
-<PackageReference Include="DataArc.EntityFrameworkCore" Version="2.0.0" />
+<PackageReference Include="DataArc.EntityFrameworkCore" Version="2.0.1" />
 ```
 
 Register the free path with:
@@ -33,7 +33,7 @@ Free capabilities documented in this guide include:
 `DataArc.EntityFrameworkCore.SqlServer` contains SQL Server-specific commercial capabilities.
 
 ```xml
-<PackageReference Include="DataArc.EntityFrameworkCore.SqlServer" Version="2.0.0" />
+<PackageReference Include="DataArc.EntityFrameworkCore.SqlServer" Version="2.0.1" />
 ```
 
 Examples include:

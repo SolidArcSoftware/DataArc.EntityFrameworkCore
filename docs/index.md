@@ -38,7 +38,7 @@ The free package contains the general EF Core execution capabilities:
 No DataArc runtime license is required for this package.
 
 ```xml
-<PackageReference Include="DataArc.EntityFrameworkCore" Version="2.0.0" />
+<PackageReference Include="DataArc.EntityFrameworkCore" Version="2.0.1" />
 ```
 
 ### DataArc.EntityFrameworkCore.SqlServer
@@ -53,7 +53,7 @@ The SQL Server package adds commercial SQL Server-specific capabilities, includi
 - multi-context DDL generation.
 
 ```xml
-<PackageReference Include="DataArc.EntityFrameworkCore.SqlServer" Version="2.0.0" />
+<PackageReference Include="DataArc.EntityFrameworkCore.SqlServer" Version="2.0.1" />
 ```
 
 The SQL Server package carries `DataArc.EntityFrameworkCore` as a dependency.
