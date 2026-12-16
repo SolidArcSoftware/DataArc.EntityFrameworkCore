@@ -52,7 +52,7 @@ The goal is additive execution capability rather than another persistence abstra
 ## Installation
 
 ```xml
-<PackageReference Include="DataArc.EntityFrameworkCore" Version="2.0.0" />
+<PackageReference Include="DataArc.EntityFrameworkCore" Version="2.0.1" />
 ```
 
 Register DataArc once at the application composition root:
@@ -531,7 +531,7 @@ These include:
 No DataArc runtime license is required to use `DataArc.EntityFrameworkCore`.
 
 ```xml
-<PackageReference Include="DataArc.EntityFrameworkCore" Version="2.0.0" />
+<PackageReference Include="DataArc.EntityFrameworkCore" Version="2.0.1" />
 ```
 
 ### DataArc.EntityFrameworkCore.SqlServer
