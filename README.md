@@ -45,7 +45,7 @@ await dbContext
     .SaveChangesParallelAsync();
 ```
 
-The goal is additive execution capability rather than another persistence abstraction.
+The goal is additive execution capability rather than another persistence abstraction. The bulk execution examples in this repository target SQL Server.
 
 ---
 
@@ -78,7 +78,7 @@ services.AddDbContextFactory<OpenAIDbContext>(options =>
 
 services.AddDbContextFactory<SolidArcDbContext>(options =>
     options.UseSqlServer(
-        configuration.GetConnectionString("SolidArcDb")));
+        configuration.GetConnectionString("SASDb")));
 ```
 
 DataArc does not replace `DbContext` registration or ordinary EF Core data access.
@@ -331,6 +331,27 @@ await Task.WhenAll(
 
 The benchmark records both execution time and allocation behavior for this workload.
 
+### V2.0.1 Benchmark Results
+
+Measured on 16 December 2026 with the published DataArc V2.0.1 packages, using EF Core 10.0.16. Each benchmark case uses one warm-up iteration, ten measurement iterations, and one invocation per iteration. The databases are recreated outside the measured benchmark method.
+
+| Records per entity type per database | Total planned rows | Mean | StdDev | Allocated |
+|---:|---:|---:|---:|---:|
+| 62,500 | 500,000 | 1.560 s | 0.2953 s | 64.28 MB |
+| 125,000 | 1,000,000 | 2.853 s | 0.3304 s | 127.70 MB |
+| 250,000 | 2,000,000 | 5.931 s | 0.9278 s | 254.56 MB |
+
+Total planned rows = record count × 4 destination databases × 2 entity types. The custom benchmark column reports this calculated workload size; it is not an independent count of persisted rows.
+
+From the repository root, enter the benchmark project directory and run it in Release configuration:
+
+```bash
+cd DataArc.EntityFrameworkCore.Demo.Benchmark
+dotnet run -c Release
+```
+
+Configure the benchmark project's own `appsettings.json` before running it. Use disposable development databases only.
+
 Published benchmark numbers should be treated as workload-specific measurements rather than universal performance guarantees.
 
 Performance varies according to hardware, SQL Server configuration, network topology, schema design, indexes, entity shape, batch size, database state, and workload.
@@ -339,11 +360,11 @@ Performance varies according to hardware, SQL Server configuration, network topo
 
 ## Run The Demo
 
-The demonstration projects target .NET 10.
+The demonstration projects target .NET 10. The DataArc V2.0.1 packages target .NET 6 through .NET 10. Package target compatibility is distinct from Microsoft's runtime support lifecycle.
 
 ### 1. Configure SQL Server
 
-Update the connection strings in the host `appsettings.json`:
+Update the connection strings in the host `appsettings.json`. The example uses Windows integrated authentication and accepts the SQL Server certificate for local development; use appropriate certificate validation in other environments.
 
 ```json
 {
@@ -351,18 +372,21 @@ Update the connection strings in the host `appsettings.json`:
     "GoogleDb": "Server=YOUR_SERVER;Database=SAS_GoogleDb;Integrated Security=true;TrustServerCertificate=True;",
     "MicrosoftDb": "Server=YOUR_SERVER;Database=SAS_MicrosoftDb;Integrated Security=true;TrustServerCertificate=True;",
     "OpenAiDb": "Server=YOUR_SERVER;Database=SAS_OpenAiDb;Integrated Security=true;TrustServerCertificate=True;",
-    "SolidArcDb": "Server=YOUR_SERVER;Database=SAS_Db;Integrated Security=true;TrustServerCertificate=True;"
+    "SASDb": "Server=YOUR_SERVER;Database=SAS_Db;Integrated Security=true;TrustServerCertificate=True;"
   }
 }
 ```
 
 ### 2. Run
 
+From the repository root, enter the host project directory:
+
 ```bash
-dotnet run --project DataArc.EntityFrameworkCore.Demo.Host
+cd DataArc.EntityFrameworkCore.Demo.Host
+dotnet run -c Release
 ```
 
-> The demo recreates its configured databases. Use disposable development databases only.
+> The demo recreates and seeds its configured databases, including on a first run when the databases do not yet exist. Use disposable development databases only. No commercial DataArc license is required to run the normal demo.
 
 ---
 
@@ -375,7 +399,7 @@ These tests use the same demo persistence model rather than introducing a separa
 Install the commercial SQL Server package where these capabilities are required:
 
 ```xml
-<PackageReference Include="DataArc.EntityFrameworkCore.SqlServer" Version="2.0.0" />
+<PackageReference Include="DataArc.EntityFrameworkCore.SqlServer" Version="2.0.1" />
 ```
 
 ### DataArc-Owned Transactions
@@ -410,7 +434,7 @@ N staged persistence operations
 1 commit
 ```
 
-If any operation fails, the transaction is rolled back and the failure is propagated.
+If staged persistence fails before commit, rollback is attempted and the original failure is propagated. A failure after a successful commit (for example, during source-context synchronization) cannot roll back the committed database changes.
 
 ---
 
@@ -513,6 +537,14 @@ services
 
 This keeps the normal demo path free while allowing the integration-test project to exercise commercial SQL Server capabilities.
 
+A valid commercial entitlement is required to run these tests. Configure the integration-test project's own `appsettings.json` with disposable SQL Server databases and supply the license through the configured key or server-key mechanism. Never commit a working license key to the public repository.
+
+Run the integration tests from the repository root:
+
+```bash
+dotnet test DataArc.EntityFrameworkCore.SqlServer.IntegrationTests -c Release
+```
+
 ---
 
 ## Package Boundaries
@@ -539,7 +571,7 @@ No DataArc runtime license is required to use `DataArc.EntityFrameworkCore`.
 `DataArc.EntityFrameworkCore.SqlServer` adds SQL Server-specific commercial capabilities.
 
 ```xml
-<PackageReference Include="DataArc.EntityFrameworkCore.SqlServer" Version="2.0.0" />
+<PackageReference Include="DataArc.EntityFrameworkCore.SqlServer" Version="2.0.1" />
 ```
 
 This repository demonstrates its DataArc-owned SQL transaction execution through integration tests.
