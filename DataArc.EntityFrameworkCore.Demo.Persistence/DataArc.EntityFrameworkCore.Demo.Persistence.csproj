@@ -2,23 +2,20 @@
 
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
-    <NuGetAudit>false</NuGetAudit>
+    <NuGetAudit>true</NuGetAudit>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
   <ItemGroup>
-    
-    <PackageReference Include="Microsoft.EntityFrameworkCore" Version="10.0.0" />
-    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="10.0.0" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="10.0.16" />
 
-    <PackageReference Include="DataArc.EntityFrameworkCore" Version="2.0.0" />
-    <PackageReference Include="DataArc.EntityFrameworkCore.SqlServer" Version="2.0.0" />
+    <PackageReference Include="DataArc.EntityFrameworkCore" Version="2.0.1" />
+    <PackageReference Include="DataArc.EntityFrameworkCore.SqlServer" Version="2.0.1" />
 
-    <PackageReference Include="Microsoft.Extensions.Configuration.Json" Version="10.0.0" />
-    <PackageReference Include="Microsoft.Extensions.Logging" Version="10.0.0" />
-    <PackageReference Include="Microsoft.Extensions.Logging.Console" Version="10.0.0" />
-
+    <PackageReference Include="Microsoft.Extensions.Configuration.Json" Version="10.0.16" />
+    <PackageReference Include="Microsoft.Extensions.Logging" Version="10.0.16" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Console" Version="10.0.16" />
   </ItemGroup>
 
 </Project>

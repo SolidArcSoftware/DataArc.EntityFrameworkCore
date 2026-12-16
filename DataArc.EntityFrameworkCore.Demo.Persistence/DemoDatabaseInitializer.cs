@@ -38,16 +38,22 @@ namespace DataArc.EntityFrameworkCore.Demo.Persistence
         {
             foreach (var databaseCreator in databaseCreators)
             {
-                if (!databaseCreator.EnsureDeleted())
-                    throw new InvalidOperationException($"Failed to delete database using {databaseCreator.GetType().Name}.");
+                var deleted = databaseCreator.EnsureDeleted();
+
+                Console.WriteLine(deleted
+                    ? $"Database deleted using {databaseCreator.GetType().Name}."
+                    : $"Database did not exist for {databaseCreator.GetType().Name}.");
             }
 
-            Console.WriteLine("Databases deleted successfully.");
+            Console.WriteLine("All databases ready for creation.");
 
             foreach (var databaseCreator in databaseCreators)
             {
                 if (!databaseCreator.EnsureCreated())
-                    throw new InvalidOperationException($"Failed to create database using {databaseCreator.GetType().Name}.");
+                {
+                    throw new InvalidOperationException(
+                        $"Failed to create database using {databaseCreator.GetType().Name}.");
+                }
             }
 
             Console.WriteLine("Databases created successfully.");
@@ -55,7 +61,10 @@ namespace DataArc.EntityFrameworkCore.Demo.Persistence
             foreach (var databaseSeeder in databaseSeeders)
             {
                 if (!await databaseSeeder.SeedDatabaseAsync())
-                    throw new InvalidOperationException("Failed to seed the demo databases.");
+                {
+                    throw new InvalidOperationException(
+                        $"Failed to seed database using {databaseSeeder.GetType().Name}.");
+                }
             }
 
             Console.WriteLine("Databases seeded successfully.");
