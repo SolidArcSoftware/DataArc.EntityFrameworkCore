@@ -7,7 +7,7 @@ You need:
 - a supported .NET SDK;
 - the matching Entity Framework Core major version;
 - an EF Core database provider;
-- `DataArc.EntityFrameworkCore` 2.0.0.
+- `DataArc.EntityFrameworkCore` 2.0.1.
 
 The public demo targets .NET 10 and SQL Server.
 
@@ -16,7 +16,7 @@ See [Compatibility](compatibility.md) for the supported framework matrix.
 ## Install the free package
 
 ```bash
-dotnet add package DataArc.EntityFrameworkCore --version 2.0.0
+dotnet add package DataArc.EntityFrameworkCore --version 2.0.1
 ```
 
 For SQL Server applications, install the matching EF Core provider:
@@ -134,7 +134,7 @@ Each `DbContext` remains an independent EF Core boundary.
 Install the SQL Server package when the application needs DataArc-owned SQL transactions or database-definition tooling:
 
 ```bash
-dotnet add package DataArc.EntityFrameworkCore.SqlServer --version 2.0.0
+dotnet add package DataArc.EntityFrameworkCore.SqlServer --version 2.0.1
 ```
 
 Then configure the commercial DataArc path according to the installed license:
